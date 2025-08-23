@@ -1,20 +1,19 @@
-import React, { useState } from 'react';
-import './App.css';
+import { useState } from 'react';
 
 // Importa todos os componentes
-import InfiniteScroll from './infinite-scroll/InfiniteScroll';
-import DebouncedSearch from './debounced-search/DebouncedSearch';
-import VirtualizedList from './virtualized-list/VirtualizedList';
-import Modal from './modal-accessibility/Modal';
-import WizardForm from './forms/WizardForm';
-import ValidationForm from './forms/ValidationForm';
-import LazyImage from './performance/LazyImage';
-import DragAndDrop from './performance/DragAndDrop';
 import Chat from './chat/Chat';
+import DebouncedSearch from './debounced-search/DebouncedSearch';
+import ValidationForm from './forms/ValidationForm';
+import WizardForm from './forms/WizardForm';
+import InfiniteScroll from './infinite-scroll/InfiniteScroll';
+import Modal from './modal-accessibility/Modal';
+import DragAndDrop from './performance/DragAndDrop';
+import LazyImage from './performance/LazyImage';
 import FileUpload from './uploads/FileUpload';
+import VirtualizedList from './virtualized-list/VirtualizedList';
 
 // Componentes de exemplo para o Wizard Form
-const PersonalInfoStep = ({ data, updateData, errors, setErrors }: any) => (
+const PersonalInfoStep = ({ data, updateData, _errors, _setErrors }: any) => (
   <div>
     <h4>Informações Pessoais</h4>
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -44,7 +43,7 @@ const PersonalInfoStep = ({ data, updateData, errors, setErrors }: any) => (
   </div>
 );
 
-const AddressStep = ({ data, updateData, errors, setErrors }: any) => (
+const AddressStep = ({ data, updateData, _errors, _setErrors }: any) => (
   <div>
     <h4>Endereço</h4>
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -74,7 +73,7 @@ const AddressStep = ({ data, updateData, errors, setErrors }: any) => (
   </div>
 );
 
-const ConfirmationStep = ({ data, updateData, errors, setErrors }: any) => (
+const ConfirmationStep = ({ data, _updateData, _errors, _setErrors }: any) => (
   <div>
     <h4>Confirmação</h4>
     <div
@@ -280,13 +279,14 @@ function App() {
         }
 
         .nav-container {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 0 20px;
+          width: 100%;
+          max-width: 100%;
+          margin: 0;
+          padding: 16px 20px;
           display: flex;
           gap: 8px;
           overflow-x: auto;
-          padding: 16px 20px;
+          box-sizing: border-box;
         }
 
         .nav-button {
@@ -313,9 +313,11 @@ function App() {
         }
 
         .component-container {
-          max-width: 1200px;
-          margin: 0 auto;
+          width: 100%;
+          max-width: 100%;
+          margin: 0;
           padding: 20px;
+          box-sizing: border-box;
         }
 
         .component-header {
@@ -347,6 +349,38 @@ function App() {
 
           .component-container {
             padding: 16px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .app-header {
+            padding: 20px 16px;
+          }
+
+          .app-header h1 {
+            font-size: 1.8rem;
+          }
+
+          .app-header p {
+            font-size: 1rem;
+          }
+
+          .nav-container {
+            padding: 8px 12px;
+            gap: 6px;
+          }
+
+          .nav-button {
+            padding: 6px 12px;
+            font-size: 12px;
+          }
+
+          .component-container {
+            padding: 12px;
+          }
+
+          .component-header h2 {
+            font-size: 1.5rem;
           }
         }
       `}</style>
