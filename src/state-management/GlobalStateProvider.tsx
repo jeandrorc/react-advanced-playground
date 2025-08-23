@@ -1,10 +1,10 @@
 import React, {
   createContext,
-  useContext,
-  useReducer,
   useCallback,
+  useContext,
   useMemo,
-  ReactNode,
+  useReducer,
+  type ReactNode,
 } from 'react';
 
 // Tipos para o estado

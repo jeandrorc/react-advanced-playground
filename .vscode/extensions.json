@@ -1,0 +1,42 @@
+{
+  "recommendations": [
+    // Essential for React + TypeScript development
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "ms-vscode.vscode-typescript-next",
+    "bradlc.vscode-tailwindcss",
+
+    // React specific
+    "dsznajder.es7-react-js-snippets",
+    "ms-vscode.vscode-json",
+
+    // EditorConfig
+    "editorconfig.editorconfig",
+
+    // Git
+    "eamodio.gitlens",
+
+    // Auto import and sorting
+    "steoates.autoimport-es6-ts",
+    "ms-vscode.vscode-typescript-next",
+
+    // Code quality
+    "streetsidesoftware.code-spell-checker",
+
+    // Productivity
+    "christian-kohler.path-intellisense",
+    "formulahendry.auto-rename-tag",
+    "ms-vscode.vscode-json",
+
+    // Testing
+    "ms-vscode.test-adapter-converter",
+
+    // Documentation
+    "yzhang.markdown-all-in-one",
+
+    // Theming (optional)
+    "pkief.material-icon-theme",
+    "zhuangtongfa.material-theme"
+  ],
+  "unwantedRecommendations": ["ms-vscode.vscode-typescript", "hookyqr.beautify"]
+}

@@ -2,6 +2,7 @@
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node", "styled-jsx"],
     "module": "ESNext",
     "skipLibCheck": true,
     "moduleResolution": "bundler",
@@ -10,7 +11,13 @@
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
-    
+
+    /* Path Mapping */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    },
+
     /* Strict Mode */
     "strict": true,
     "noUnusedLocals": true,
@@ -23,14 +30,14 @@
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitAny": true,
     "noImplicitThis": true,
-    
+
     /* Additional Checks */
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
     "exactOptionalPropertyTypes": true,
     "noImplicitReturns": true,
     "noUncheckedIndexedAccess": true,
-    
+
     /* Module Resolution */
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,

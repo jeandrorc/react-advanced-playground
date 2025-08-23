@@ -1,11 +1,11 @@
 import React, {
   createContext,
-  useContext,
-  useState,
   useCallback,
-  useRef,
+  useContext,
   useEffect,
-  ReactNode,
+  useRef,
+  useState,
+  type ReactNode,
 } from 'react';
 
 interface Toast {

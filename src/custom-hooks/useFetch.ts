@@ -22,7 +22,7 @@ export function useFetch<T = any>(
   options: UseFetchOptions = {}
 ): UseFetchReturn<T> {
   const { immediate = true, headers = {} } = options;
-  
+
   const [state, setState] = useState<UseFetchState<T>>({
     data: null,
     loading: false,
@@ -31,35 +31,36 @@ export function useFetch<T = any>(
 
   const [currentUrl, setCurrentUrl] = useState(url);
 
-  const execute = useCallback(async (
-    newUrl?: string,
-    requestOptions?: RequestInit
-  ) => {
-    const targetUrl = newUrl || currentUrl;
-    
-    setState(prev => ({ ...prev, loading: true, error: null }));
-    
-    try {
-      const response = await fetch(targetUrl, {
-        headers: {
-          'Content-Type': 'application/json',
-          ...headers,
-          ...requestOptions?.headers,
-        },
-        ...requestOptions,
-      });
+  const execute = useCallback(
+    async (newUrl?: string, requestOptions?: RequestInit) => {
+      const targetUrl = newUrl || currentUrl;
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+      setState(prev => ({ ...prev, loading: true, error: null }));
+
+      try {
+        const response = await fetch(targetUrl, {
+          headers: {
+            'Content-Type': 'application/json',
+            ...headers,
+            ...requestOptions?.headers,
+          },
+          ...requestOptions,
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        setState({ data, loading: false, error: null });
+      } catch (error) {
+        const errorMessage =
+          error instanceof Error ? error.message : 'An error occurred';
+        setState(prev => ({ ...prev, loading: false, error: errorMessage }));
       }
-
-      const data = await response.json();
-      setState({ data, loading: false, error: null });
-    } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'An error occurred';
-      setState(prev => ({ ...prev, loading: false, error: errorMessage }));
-    }
-  }, [currentUrl, headers]);
+    },
+    [currentUrl, headers]
+  );
 
   const refetch = useCallback(async () => {
     await execute();
@@ -89,13 +90,16 @@ export function usePost<T = any, D = any>(
   options: UseFetchOptions = {}
 ): UseFetchReturn<T> & { post: (data: D) => Promise<void> } {
   const fetchHook = useFetch<T>(url, { ...options, immediate: false });
-  
-  const post = useCallback(async (data: D) => {
-    await fetchHook.execute(url, {
-      method: 'POST',
-      body: JSON.stringify(data),
-    });
-  }, [url, fetchHook]);
+
+  const post = useCallback(
+    async (data: D) => {
+      await fetchHook.execute(url, {
+        method: 'POST',
+        body: JSON.stringify(data),
+      });
+    },
+    [url, fetchHook]
+  );
 
   return {
     ...fetchHook,
@@ -109,13 +113,16 @@ export function useDelete<T = any>(
   options: UseFetchOptions = {}
 ): UseFetchReturn<T> & { deleteItem: (id?: string | number) => Promise<void> } {
   const fetchHook = useFetch<T>(url, { ...options, immediate: false });
-  
-  const deleteItem = useCallback(async (id?: string | number) => {
-    const targetUrl = id ? `${url}/${id}` : url;
-    await fetchHook.execute(targetUrl, {
-      method: 'DELETE',
-    });
-  }, [url, fetchHook]);
+
+  const deleteItem = useCallback(
+    async (id?: string | number) => {
+      const targetUrl = id ? `${url}/${id}` : url;
+      await fetchHook.execute(targetUrl, {
+        method: 'DELETE',
+      });
+    },
+    [url, fetchHook]
+  );
 
   return {
     ...fetchHook,
@@ -128,10 +135,10 @@ export function useMultipleFetches<T extends Record<string, string>>(
   urls: T
 ): Record<keyof T, UseFetchReturn<any>> {
   const hooks: Record<keyof T, UseFetchReturn<any>> = {} as any;
-  
+
   Object.entries(urls).forEach(([key, url]) => {
     hooks[key as keyof T] = useFetch(url);
   });
-  
+
   return hooks;
 }

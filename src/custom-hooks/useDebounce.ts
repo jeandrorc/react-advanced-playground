@@ -64,7 +64,9 @@ export function useDebouncedCallback<T extends (...args: any[]) => any>(
  * @param delay - Delay em milissegundos
  * @returns Objeto com a função debounced e função de cancelamento
  */
-export function useDebouncedCallbackWithCancel<T extends (...args: any[]) => any>(
+export function useDebouncedCallbackWithCancel<
+  T extends (...args: any[]) => any,
+>(
   callback: T,
   delay: number
 ): {
@@ -128,10 +130,7 @@ export function useMultiDebounce<T extends Record<string, any>>(
  * @param delays - Array de delays em milissegundos
  * @returns Array com valores debounced para cada delay
  */
-export function useMultiDelayDebounce<T>(
-  value: T,
-  delays: number[]
-): T[] {
+export function useMultiDelayDebounce<T>(value: T, delays: number[]): T[] {
   return delays.map(delay => useDebounce(value, delay));
 }
 
